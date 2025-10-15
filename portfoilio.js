@@ -434,9 +434,15 @@ document.addEventListener('DOMContentLoaded', function() {
     const images = document.querySelectorAll('img');
     
     images.forEach(img => {
+        //Set initial visibilty state
+        this.style.opacity = '1';
+            this.style.transform = 'scale(1)';
+            img.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+
         img.addEventListener('load', function() {
             this.style.opacity = '1';
             this.style.transform = 'scale(1)';
+    
         });
         
         img.addEventListener('error', function() {
@@ -449,10 +455,7 @@ document.addEventListener('DOMContentLoaded', function() {
             `);
         });
         
-        // Initial styling for smooth loading
-        img.style.opacity = '0';
-        img.style.transform = 'scale(0.95)';
-        img.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+    
     });
 
     // ===========================
